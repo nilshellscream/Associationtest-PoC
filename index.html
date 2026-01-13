@@ -11,8 +11,6 @@
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <!-- Babel for JSX parsing -->
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -23,8 +21,6 @@
 
     <script type="text/babel">
         const { useState, useEffect } = React;
-
-       
 
         const App = () => {
             const [step, setStep] = useState('intro');
@@ -116,20 +112,16 @@
 
                         <div className="p-8 md:p-12">
                             {step === 'intro' && (
-                                <div className="space-y-6">
-                                    <div style={{ backgroundColor: secondaryColor, color: primaryColor }} className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6">
-                                        <BeerIcon />
-                                    </div>
+                                <div className="space-y-6 text-center">
                                     <h1 className="text-3xl font-bold tracking-tight" style={{ color: primaryColor }}>Associationstest</h1>
                                     <p className="text-slate-600 leading-relaxed text-lg">Välj det alternativ som du först associerar med det givna attributet.</p>
                                     
-                                    <div className="bg-white border-2 p-5 rounded-xl flex gap-4 items-start" style={{ borderColor: primaryColor }}>
-                                        <div style={{ color: primaryColor }} className="mt-1"><ClockIcon /></div>
-                                        <div><p className="text-sm text-slate-500">Svara så snabbt och spontant du kan. Testet tar mindre än en minut.</p></div>
+                                    <div className="bg-white border-2 p-5 rounded-xl text-center" style={{ borderColor: primaryColor }}>
+                                        <p className="text-sm text-slate-500 font-medium">Svara så snabbt och spontant du kan. Testet tar mindre än en minut.</p>
                                     </div>
 
-                                    <button onClick={startTest} style={{ backgroundColor: primaryColor }} className="w-full text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all group shadow-lg">
-                                        Starta testet <ChevronRight />
+                                    <button onClick={startTest} style={{ backgroundColor: primaryColor }} className="w-full text-white py-4 rounded-xl font-bold hover:opacity-90 transition-all shadow-lg">
+                                        Starta testet
                                     </button>
                                 </div>
                             )}
@@ -157,9 +149,6 @@
 
                             {step === 'finished' && (
                                 <div className="text-center space-y-6 py-8">
-                                    <div style={{ backgroundColor: secondaryColor, color: primaryColor }} className="inline-flex items-center justify-center w-24 h-24 rounded-full mb-4 shadow-inner">
-                                        <CheckCircleIcon />
-                                    </div>
                                     <h2 className="text-3xl font-bold" style={{ color: primaryColor }}>Tack för din medverkan!</h2>
                                     <p className="text-slate-600 max-w-sm mx-auto">Dina svar har registrerats. Du kan nu stänga fönstret.</p>
                                     {loading && <p className="text-xs text-slate-400 animate-pulse">Sparar data till kalkylark...</p>}
